@@ -23,4 +23,8 @@ public class User {
         this.username = username;
         this.passwordHash = passwordHash;
     }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
 }
