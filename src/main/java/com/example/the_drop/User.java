@@ -16,4 +16,11 @@ public class User {
 
     @Column(nullable = false)
     private String passwordHash;
+
+    protected User() {}
+
+    public User(String username, String passwordHash) {
+        this.username = username;
+        this.passwordHash = passwordHash;
+    }
 }
