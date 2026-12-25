@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
 public class AuthController {
@@ -25,5 +26,23 @@ public class AuthController {
         }
         users.save(new User(username, encoder.encode(password)));
         return "Account created";
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestParam String username, @RequestParam String password,
+                        HttpServletRequest request) {
+        User user = users.findByUsername(username).orElse(null);
+        if (user == null || !encoder.matches(password, user.getPasswordHash())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+        request.getSession();
+        request.changeSessionId(); // fresh ID on login, for safety
+        request.getSession().setAttribute("username", username);
+        return "Logged in";
+    }
+
+    @GetMapping("/me")
+    public String me(@SessionAttribute(name = "username", required = false) String username) {
+        return username == null ? "Not logged in" : username;
     }
 }
