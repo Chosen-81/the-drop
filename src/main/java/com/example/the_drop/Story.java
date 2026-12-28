@@ -33,4 +33,10 @@ public class Story {
         this.createdAt = Instant.now();
         this.expiresAt = createdAt.plusSeconds(hours * 3600L);
     }
+
+    public record View(Long id, String headline, String section, String note, String author, Instant expiresAt, int downloadCount) {}
+
+    public View toView() {
+        return new View(id, headline, section, note, author, expiresAt, downloadCount);
+    }
 }

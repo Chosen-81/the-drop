@@ -49,4 +49,9 @@ public class StoryController {
         stories.save(new Story(headline, section, note, username, fileName, storedName, hours));
         return "Story published";
     }
+
+    @GetMapping("/stories")
+    public List<Story.View> frontPage() {
+        return stories.findByExpiresAtAfterOrderByCreatedAtDesc(java.time.Instant.now()).stream().map(Story::toView).toList();
+    }
 }
