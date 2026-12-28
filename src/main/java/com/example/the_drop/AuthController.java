@@ -45,4 +45,10 @@ public class AuthController {
     public String me(@SessionAttribute(name = "username", required = false) String username) {
         return username == null ? "Not logged in" : username;
     }
+
+    @PostMapping("/logout")
+    public String logout(HttpServletRequest request) {
+        request.getSession().invalidate(); // forget this user
+        return "Logged out";
+    }
 }

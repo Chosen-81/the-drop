@@ -4,7 +4,13 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-    server: {
-      proxy: { '/stories': 'http://localhost:8080' },
+  server: {
+    proxy: {
+      '/stories': 'http://localhost:8080',
+      '/signup': 'http://localhost:8080',
+      '/login': 'http://localhost:8080',
+      '/logout': 'http://localhost:8080',
+      '/me': 'http://localhost:8080',
+    },
   },
 })

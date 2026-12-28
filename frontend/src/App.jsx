@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Account from './Account.jsx'
 
 export default function App() {
   const [stories, setStories] = useState([])
@@ -12,6 +13,7 @@ export default function App() {
   return (
     <main>
       <h1>The Drop</h1>
+      <Account />
       {stories.map(s => (
         <article key={s.id}>
           <h2>{s.headline}</h2>
