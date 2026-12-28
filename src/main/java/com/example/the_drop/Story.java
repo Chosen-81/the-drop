@@ -39,4 +39,15 @@ public class Story {
     public View toView() {
         return new View(id, headline, section, note, author, expiresAt, downloadCount);
     }
+
+    public String getStoredName() { return storedName; }
+    public String getFileName() { return fileName; }
+
+    public boolean isExpired() {
+        return expiresAt.isBefore(Instant.now());
+    }
+
+    public void countDownload() {
+        downloadCount++;
+    }
 }
