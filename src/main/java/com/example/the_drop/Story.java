@@ -20,4 +20,17 @@ public class Story {
     private String section;
     private String note;
     private String fileName;
+
+    protected Story() {}
+
+    public Story(String headline, String section, String note, String author, String fileName, String storedName, int hours) {
+        this.headline = headline;
+        this.section = section;
+        this.note = note;
+        this.author = author;
+        this.fileName = fileName;
+        this.storedName = storedName;
+        this.createdAt = Instant.now();
+        this.expiresAt = createdAt.plusSeconds(hours * 3600L);
+    }
 }
